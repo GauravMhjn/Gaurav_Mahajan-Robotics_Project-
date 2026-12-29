@@ -2,6 +2,10 @@
 
 ROS 2 robotics projects by [Gaurav Mahajan](https://github.com/GauravMhjn), an automation and robotics engineering student.
 
+**GitHub profile** — [View Gaurav Mahajan on GitHub](https://github.com/GauravMhjn)
+
+**Project repository** — [Explore this robotics portfolio](https://github.com/GauravMhjn/Gaurav_Mahajan-Robotics_Project-)
+
 ## Featured project
 
 ### [Mine Safety Monitoring Rover](mine-safety-monitoring-rover/)
