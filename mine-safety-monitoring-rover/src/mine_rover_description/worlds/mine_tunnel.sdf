@@ -1,0 +1,216 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <world name="mine_world">
+
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="ignition-gazebo-physics-system"
+            name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system"
+            name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system"
+            name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system"
+            name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="ignition-gazebo-imu-system"
+            name="ignition::gazebo::systems::Imu"/>
+
+    <gravity>0 0 -9.8</gravity>
+
+    <scene>
+      <ambient>0.2 0.2 0.2 1</ambient>
+      <background>0.02 0.02 0.02 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <!-- Tunnel lamps -->
+    <light type="point" name="lamp_1">
+      <pose>3 0 2.2 0 0 0</pose>
+      <diffuse>1 0.9 0.7 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <attenuation><range>10</range><constant>0.4</constant><linear>0.1</linear><quadratic>0.01</quadratic></attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+    <light type="point" name="lamp_2">
+      <pose>9 0 2.2 0 0 0</pose>
+      <diffuse>1 0.9 0.7 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <attenuation><range>10</range><constant>0.4</constant><linear>0.1</linear><quadratic>0.01</quadratic></attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+    <light type="point" name="lamp_3">
+      <pose>15 0 2.2 0 0 0</pose>
+      <diffuse>1 0.9 0.7 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <attenuation><range>10</range><constant>0.4</constant><linear>0.1</linear><quadratic>0.01</quadratic></attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+    <light type="point" name="lamp_4">
+      <pose>21 0 2.2 0 0 0</pose>
+      <diffuse>1 0.9 0.7 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <attenuation><range>10</range><constant>0.4</constant><linear>0.1</linear><quadratic>0.01</quadratic></attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <!-- Floor -->
+    <model name="floor">
+      <static>true</static>
+      <pose>10 0 -0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>26 2.5 0.1</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>26 2.5 0.1</size></box></geometry>
+          <material><ambient>0.25 0.2 0.15 1</ambient><diffuse>0.35 0.28 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Left wall -->
+    <model name="wall_left">
+      <static>true</static>
+      <pose>10 1.35 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>26 0.2 2.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>26 0.2 2.5</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Right wall -->
+    <model name="wall_right">
+      <static>true</static>
+      <pose>10 -1.35 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>26 0.2 2.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>26 0.2 2.5</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- End walls -->
+    <model name="wall_end">
+      <static>true</static>
+      <pose>23.1 0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 2.9 2.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 2.9 2.5</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_start">
+      <static>true</static>
+      <pose>-3.1 0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 2.9 2.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 2.9 2.5</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rock obstacles -->
+    <model name="rock_1">
+      <static>true</static>
+      <pose>5 -0.5 0.15 0 0 0.3</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.5 0.5 0.3</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.5 0.5 0.3</size></box></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rock_2">
+      <static>true</static>
+      <pose>12 0.5 0.2 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.25</radius><length>0.4</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.25</radius><length>0.4</length></cylinder></geometry>
+          <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Gas zones (visual only; positions match mine_env_sim.py).
+         Drawn as thin red discs on the floor (2 cm high) so the LiDAR
+         (scan plane ~0.28 m) and the ultrasonics (~0.09 m) do NOT see
+         them as walls. gpu_lidar detects visuals, even transparent ones. -->
+    <model name="gas_zone_1">
+      <static>true</static>
+      <pose>8 0.3 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>1.0</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+          <transparency>0.5</transparency>
+        </visual>
+      </link>
+    </model>
+
+    <model name="gas_zone_2">
+      <static>true</static>
+      <pose>17 -0.4 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>1.1</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+          <transparency>0.5</transparency>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Target beacon for camera detection: bright green (no other green in
+         the world), 0.6 m tall so it is also in the LiDAR scan plane (0.28 m).
+         Emissive so it stays visible in the dark tunnel. -->
+    <model name="target_beacon">
+      <static>true</static>
+      <pose>15.0 -0.7 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.12</radius><length>0.6</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.12</radius><length>0.6</length></cylinder></geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 0.6 0 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
+
